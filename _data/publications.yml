@@ -1,0 +1,137 @@
+# Publications, newest first. To add a paper, copy one block to the top.
+#   image:        file name in assets/images/pubs/ (WebP, about 1200px wide)
+#   first_author: true when I am first or co-first author (used for the count in About)
+#   award:        optional, e.g. "Spotlight"
+#   authors:      me: true marks my own name; mark is the superscript after a name
+
+- id: muni
+  short: "MUNI"
+  title: "MUNI: Multimodal Unified Latent Diffusion for Coherent Any-to-Any Generation"
+  venue: "NeurIPS 2026"
+  first_author: true
+  image: "muni.webp"
+  authors:
+    - { name: "Kyeongmin Yeo", url: "https://32v.github.io/", mark: "*" }
+    - { name: "Yunhong Min", me: true, mark: "*" }
+    - { name: "Minhyuk Sung", url: "https://mhsung.github.io/" }
+  note: "* equal contributions"
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2606.16408" }
+    - { label: "Project", url: "https://muni-proj.github.io/" }
+    - { label: "Code", url: "https://github.com/KAIST-Visual-AI-Group/MUNI" }
+
+- id: dfp
+  short: "Drifting Field Policy"
+  title: "Drifting Field Policy: A One-Step Generative Policy via Wasserstein Gradient Flow"
+  venue: "NeurIPS 2026"
+  image: "dfp.webp"
+  authors:
+    - { name: "Juil Koo", url: "https://63days.github.io/" }
+    - { name: "Mingue Park", url: "https://uygnim99.github.io/" }
+    - { name: "Jiwon Choi" }
+    - { name: "Yunhong Min", me: true }
+    - { name: "Minhyuk Sung", url: "https://mhsung.github.io/" }
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2605.07727" }
+    - { label: "Project", url: "https://driftingpolicy.github.io/" }
+    - { label: "Code", url: "https://github.com/KAIST-Visual-AI-Group/DFP" }
+
+- id: noisetilt
+  short: "NoiseTilt"
+  title: "NoiseTilt: Noise-Tilted Reverse Kernels for Diffusion Reward Alignment"
+  venue: "ECCV 2026"
+  image: "noisetilt.webp"
+  authors:
+    - { name: "Jisung Hwang", url: "https://jisung0111.github.io/" }
+    - { name: "Yunhong Min", me: true }
+    - { name: "Jaihoon Kim", url: "https://jh27kim.github.io/" }
+    - { name: "I-Chao Shen", url: "https://jdily.github.io/", mark: "*" }
+    - { name: "Minhyuk Sung", url: "https://mhsung.github.io/", mark: "*" }
+  note: "* co-corresponding authors"
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2606.18066" }
+    - { label: "Code", url: "https://github.com/KAIST-Visual-AI-Group/NoiseTilt" }
+
+- id: matlat
+  short: "MatLat"
+  title: "MatLat: Material Latent Space for PBR Texture Generation"
+  venue: "CVPR 2026"
+  award: "Highlight"
+  image: "matlat.webp"
+  authors:
+    - { name: "Kyeongmin Yeo", url: "https://32v.github.io/" }
+    - { name: "Yunhong Min", me: true }
+    - { name: "Jaihoon Kim", url: "https://jh27kim.github.io/" }
+    - { name: "Minhyuk Sung", url: "https://mhsung.github.io/" }
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2512.17302" }
+    - { label: "Project", url: "https://matlat-proj.github.io/" }
+    - { label: "Code", url: "https://github.com/KAIST-Visual-AI-Group/MatLat" }
+
+- id: bezierflow
+  short: "BézierFlow"
+  title: "BézierFlow: Learning Bézier Stochastic Interpolant Schedulers for Few-Step Generation"
+  venue: "ICLR 2026"
+  first_author: true
+  image: "bezierflow.webp"
+  authors:
+    - { name: "Yunhong Min", me: true, mark: "*" }
+    - { name: "Juil Koo", url: "https://63days.github.io", mark: "*" }
+    - { name: "Seungwoo Yoo", url: "https://dvelopery0115.github.io/" }
+    - { name: "Minhyuk Sung", url: "https://mhsung.github.io/" }
+  note: "* equal contributions"
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2512.13255" }
+    - { label: "Project", url: "https://bezierflow.github.io/" }
+    - { label: "Code", url: "https://github.com/KAIST-Visual-AI-Group/BezierFlow" }
+
+- id: psisampler
+  short: "Ψ-Sampler"
+  title: "Ψ-Sampler: Initial Particle Sampling for SMC-Based Inference-Time Reward Alignment in Score Models"
+  venue: "NeurIPS 2025"
+  award: "Spotlight"
+  first_author: true
+  image: "psisampler.webp"
+  authors:
+    - { name: "Taehoon Yoon", url: "https://github.com/taehoon-yoon", mark: "*" }
+    - { name: "Yunhong Min", me: true, mark: "*" }
+    - { name: "Kyeongmin Yeo", url: "https://32v.github.io/", mark: "*" }
+    - { name: "Minhyuk Sung", url: "https://mhsung.github.io/" }
+  note: "* equal contributions"
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2506.01320" }
+    - { label: "Project", url: "https://psi-sampler.github.io/" }
+    - { label: "Code", url: "https://github.com/KAIST-Visual-AI-Group/Psi-Sampler" }
+
+- id: origen
+  short: "ORIGEN"
+  title: "ORIGEN: Zero-Shot 3D Orientation Grounding in Text-to-Image Generation"
+  venue: "NeurIPS 2025"
+  first_author: true
+  image: "origen.webp"
+  authors:
+    - { name: "Yunhong Min", me: true, mark: "*" }
+    - { name: "Daehyeon Choi", url: "https://choidaedae.github.io/", mark: "*" }
+    - { name: "Kyeongmin Yeo", url: "https://32v.github.io/" }
+    - { name: "Jihyun Lee", url: "https://jyunlee.github.io/" }
+    - { name: "Minhyuk Sung", url: "https://mhsung.github.io/" }
+  note: "* equal contributions"
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2503.22194" }
+    - { label: "Project", url: "https://origen2025.github.io/" }
+    - { label: "Code", url: "https://github.com/KAIST-Visual-AI-Group/ORIGEN" }
+
+- id: daftgan
+  short: "DAFT-GAN"
+  title: "DAFT-GAN: Dual Affine Transformation Generative Adversarial Network for Text-Guided Image Inpainting"
+  venue: "ACM MM 2024"
+  first_author: true
+  image: "daftgan.webp"
+  authors:
+    - { name: "Jihoon Lee", mark: "*" }
+    - { name: "Yunhong Min", me: true, mark: "*" }
+    - { name: "Hwidong Kim", mark: "*" }
+    - { name: "Sangtae Ahn" }
+  note: "* equal contributions"
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2408.04962" }

@@ -1,4 +1,228 @@
 ---
-layout: home
-author_profile: true
+layout: default
 ---
+{%- assign me = site.data.profile -%}
+{%- assign pubs = site.data.publications -%}
+{%- assign bg = site.data.background -%}
+
+<div class="page">
+
+  <!-- Sidebar: stays in place while the content scrolls -->
+  <aside class="side">
+    <div class="side__inner">
+      <div class="side__id">
+        <img class="side__photo" src="{{ me.photo }}" alt="Portrait of {{ me.name }}" width="900" height="1091">
+        <div class="side__who">
+          <h1 class="side__name">{{ me.name }}</h1>
+          <p class="side__role">{{ me.role }}</p>
+          <p class="side__aff"><a href="{{ me.affiliation_url }}" target="_blank" rel="noopener">{{ me.affiliation }}</a></p>
+          <p class="side__loc">{{ me.location }}</p>
+        </div>
+      </div>
+
+      <ul class="side__links">
+        {%- for l in me.links %}
+        <li><a href="{{ l.url }}"{% unless l.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>{{ l.label }}</a></li>
+        {%- endfor %}
+        <li><a href="{{ me.cv }}" target="_blank" rel="noopener">CV</a></li>
+      </ul>
+
+      <nav class="side__nav" aria-label="On this page" data-spy>
+        <span class="side__nav-mark" aria-hidden="true" data-spy-mark></span>
+        <a href="#about">About</a>
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#honors">Honors</a>
+        <a href="#service">Service</a>
+      </nav>
+
+      <button class="theme" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+        <span class="theme__icon" aria-hidden="true"></span><span class="theme__label" data-theme-label>Dark</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+
+    <!-- Interactive scene -->
+    <section class="scene" data-scene data-text="{{ me.name }}" aria-label="Interactive demo: particles flow from noise into text, an emoji, or an image">
+      <div class="scene__stage">
+        <canvas class="scene__canvas" data-scene-canvas role="img" aria-label="Particles that start as random noise and flow into the shape of a word or picture"></canvas>
+        <p class="scene__hint">Drag to rotate · click to resample</p>
+        <p class="scene__t" aria-hidden="true">t = <span data-scene-t>0.00</span></p>
+
+        <form class="scene__form" data-scene-form autocomplete="off">
+          <label class="visually-hidden" for="scene-word">Word or emoji to generate</label>
+          <input id="scene-word" type="text" maxlength="14" placeholder="Type a word or emoji…" spellcheck="false">
+          <button type="submit">Sample</button>
+          <label class="scene__file" title="Sample an image">
+            <input class="visually-hidden" type="file" accept="image/*" data-scene-file>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg>
+            <span class="visually-hidden">Sample an image</span>
+          </label>
+        </form>
+
+        <div class="scene__steps" role="group" aria-label="Number of sampling steps">
+          <span>Steps</span>
+          <button type="button" data-steps="4" aria-pressed="false">4</button>
+          <button type="button" data-steps="8" aria-pressed="false">8</button>
+          <button type="button" data-steps="64" aria-pressed="true">64</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="block" id="about" data-section>
+      <h2 class="block__title" data-reveal>About</h2>
+      <div class="prose" data-reveal>
+        {%- for para in me.bio %}
+        <p>{{ para }}</p>
+        {%- endfor %}
+      </div>
+      <ul class="chips" aria-label="Research interests" data-reveal>
+        {%- for it in me.interests %}
+        <li>{{ it }}</li>
+        {%- endfor %}
+      </ul>
+    </section>
+
+    <!-- News -->
+    <section class="block" id="news" data-section>
+      <h2 class="block__title" data-reveal>News</h2>
+      <ol class="news" id="news-list" data-news>
+        {%- for n in site.data.news %}
+        <li class="news__item{% if forloop.index > 6 %} is-extra{% endif %}" data-reveal>
+          <time class="news__date">{{ n.date }}</time>
+          <p class="news__text">{{ n.text }}</p>
+        </li>
+        {%- endfor %}
+      </ol>
+      {%- assign n_news = site.data.news | size %}
+      {%- if n_news > 6 %}
+      <button class="more" type="button" data-news-toggle aria-expanded="false" aria-controls="news-list">Show all news ({{ n_news | minus: 6 }} more)</button>
+      {%- endif %}
+    </section>
+
+    <!-- Publications -->
+    <section class="block" id="publications" data-section>
+      <h2 class="block__title" data-reveal>Publications</h2>
+      <p class="block__note" data-reveal>* denotes equal contribution unless noted otherwise.</p>
+      <ol class="pubs">
+        {%- for p in pubs %}
+        <li class="pub" data-reveal>
+          <div class="pub__thumb">
+            <img src="/assets/images/pubs/{{ p.image }}" alt="Figure from {{ p.short }}" loading="lazy" decoding="async">
+          </div>
+          <div class="pub__body">
+            <h3 class="pub__title">{{ p.title }}</h3>
+            <p class="pub__authors">
+              {%- for a in p.authors -%}
+                {%- if a.me -%}<strong>{{ a.name }}{{ a.mark }}</strong>
+                {%- elsif a.url -%}<a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.name }}{{ a.mark }}</a>
+                {%- else -%}<span>{{ a.name }}{{ a.mark }}</span>
+                {%- endif -%}
+                {%- unless forloop.last -%}, {% endunless -%}
+              {%- endfor -%}
+              {%- if p.note %} <span class="pub__note">({{ p.note }})</span>{% endif %}
+            </p>
+            <p class="pub__venue">{{ p.venue }}{% if p.award %} <span class="badge">{{ p.award }}</span>{% endif %}</p>
+            <p class="pub__links">
+              {%- for l in p.links %}
+              <a class="tag" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>
+              {%- endfor %}
+            </p>
+          </div>
+        </li>
+        {%- endfor %}
+      </ol>
+    </section>
+
+    <!-- Experience -->
+    <section class="block" id="experience" data-section>
+      <h2 class="block__title" data-reveal>Experience</h2>
+      <div class="timeline" data-timeline>
+        <div class="timeline__rail" aria-hidden="true"><span class="timeline__fill"></span></div>
+        {%- for e in bg.experience %}
+        <article class="tl" data-tl data-reveal>
+          <span class="tl__dot" aria-hidden="true"></span>
+          <div class="tl__body">
+            <h3 class="tl__title"><a href="{{ e.org_url }}" target="_blank" rel="noopener">{{ e.org }}</a>, {{ e.place }}</h3>
+            <p class="tl__sub">{{ e.role }} · Advisor: <a href="{{ e.advisor_url }}" target="_blank" rel="noopener">{{ e.advisor }}</a></p>
+          </div>
+          <p class="tl__period">{{ e.period }}</p>
+        </article>
+        {%- endfor %}
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="block" id="education" data-section>
+      <h2 class="block__title" data-reveal>Education</h2>
+      <div class="timeline" data-timeline>
+        <div class="timeline__rail" aria-hidden="true"><span class="timeline__fill"></span></div>
+        {%- for e in bg.education %}
+        <article class="tl" data-tl data-reveal>
+          <span class="tl__dot" aria-hidden="true"></span>
+          <div class="tl__body">
+            <h3 class="tl__title">{{ e.school }}</h3>
+            <p class="tl__sub">{{ e.degree }} · {{ e.detail }}</p>
+          </div>
+          <p class="tl__period">{{ e.period }}</p>
+        </article>
+        {%- endfor %}
+      </div>
+    </section>
+
+    <!-- Teaching -->
+    <section class="block" id="teaching" data-section>
+      <h2 class="block__title" data-reveal>Teaching</h2>
+      <ul class="rows">
+        {%- for t in bg.teaching %}
+        <li class="row" data-reveal>
+          <div>
+            <h3 class="row__title">{{ t.course }}</h3>
+            <p class="row__sub">{{ t.role }} · {{ t.place }}</p>
+          </div>
+          <span class="row__year">{{ t.term }}</span>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+
+    <!-- Honors -->
+    <section class="block" id="honors" data-section>
+      <h2 class="block__title" data-reveal>Honors &amp; Awards</h2>
+      <ul class="rows">
+        {%- for h in bg.honors %}
+        <li class="row" data-reveal>
+          <div>
+            <h3 class="row__title">{% if h.url %}<a href="{{ h.url }}" target="_blank" rel="noopener">{{ h.title }}</a>{% else %}{{ h.title }}{% endif %}</h3>
+            <p class="row__sub">{{ h.by }}</p>
+          </div>
+          <span class="row__year">{{ h.year }}</span>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+
+    <!-- Service -->
+    <section class="block" id="service" data-section>
+      <h2 class="block__title" data-reveal>Academic Service</h2>
+      <p class="service__label" data-reveal>Conference Reviewer</p>
+      <ul class="chips" data-reveal>
+        {%- for r in bg.reviewer %}
+        <li>{{ r }}</li>
+        {%- endfor %}
+      </ul>
+    </section>
+
+    <footer class="foot">
+      <span>© {{ site.time | date: '%Y' }} {{ me.name }}</span>
+      <span>Last updated {{ site.time | date: '%b %Y' }}</span>
+      <a href="#main">Back to top ↑</a>
+    </footer>
+  </main>
+</div>

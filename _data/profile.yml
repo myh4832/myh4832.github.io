@@ -1,0 +1,38 @@
+# Who I am: sidebar, About section, and contact links.
+name: "Yunhong Min"
+first_name: "Yunhong"
+last_name: "Min"
+role: "M.S. Student"
+affiliation: "KAIST School of Computing"
+affiliation_url: "https://cs.kaist.ac.kr/"
+location: "Daejeon, Korea"
+email: "dbsghd363@kaist.ac.kr"
+cv: "/assets/CV.pdf"
+photo: "/assets/images/me.webp"
+
+# Paragraphs in the About section. HTML is allowed.
+bio:
+  - >-
+    I am an M.S. student at the <a href="https://cs.kaist.ac.kr/" target="_blank" rel="noopener">KAIST School of Computing</a>,
+    working in the <a href="https://visualai.kaist.ac.kr/" target="_blank" rel="noopener">KAIST Visual AI Group</a>
+    with Prof. <a href="https://mhsung.github.io/" target="_blank" rel="noopener">Minhyuk Sung</a>.
+  - >-
+    My work so far falls into three threads: unifying multiple modalities in a single generative framework,
+    generating high-quality samples in only a few steps, and steering pretrained models toward a reward at inference time.
+    More recently, I have been bringing these ideas to policy learning.
+  - >-
+    Before KAIST, I received my B.S. in Electronics Engineering from Kyungpook National University.
+    For details, see my <a href="/assets/CV.pdf" target="_blank" rel="noopener">CV</a>.
+
+interests:
+  - "Diffusion / Flow Models"
+  - "Generative Modeling"
+  - "Multimodal Learning"
+  - "Policy Learning"
+
+links:
+  - { label: "Email", url: "mailto:dbsghd363@kaist.ac.kr" }
+  - { label: "GitHub", url: "https://github.com/myh4832" }
+  - { label: "LinkedIn", url: "https://www.linkedin.com/in/yunhong-min-b51ba92b9/" }
+  - { label: "X", url: "https://x.com/myh4832" }
+  - { label: "Instagram", url: "https://www.instagram.com/yunhong_e/" }
