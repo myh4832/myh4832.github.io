@@ -53,7 +53,8 @@
     image: null,               // a small canvas holding the picture to sample, if any
     defaultImage: null,        // the picture the scene opens with, if the page names one
     hold: false,               // stay at t = 0 while that picture is loading
-    dotScale: 1,
+    dotSide: 0,                // picture dots: side of one dot in device pixels (0 = sized like text dots)
+    owned: 0,                  // how many particles carry a colour of their own
     steps: 64,
     animStart: 0, animT: 0, t: 0,
     userYaw: 0, userPitch: 0,
@@ -69,10 +70,10 @@
   let vb = new Float32Array(0);   // 2 (x1 - c)
   let bend = new Float32Array(0); // per-particle randomness for the control point
   let base = new Uint8Array(0);   // 1 = accent colour, for particles without a colour of their own
-  let kind = new Uint8Array(0);   // 0 ink, 1 accent, 2 = own colour (colKey)
-  let colKey = new Uint16Array(0);   // 12-bit rgb
-  let colOrder = new Uint32Array(0); // particles with their own colour, sorted by colour
-  const colStyle = [];
+  let kind = new Uint8Array(0);   // 0 ink, 1 accent, 2 = own colour (col)
+  let col = new Uint32Array(0);   // that colour, packed the way a canvas pixel is (alpha left empty)
+  let pixImg = null;              // frame buffer the coloured particles are written into
+  let pix = null;
   let size = new Float32Array(0);
   let sxBuf = new Float32Array(0);
   let syBuf = new Float32Array(0);
@@ -94,7 +95,7 @@
     bend = new Float32Array(count);
     base = new Uint8Array(count);
     kind = new Uint8Array(count);
-    colKey = new Uint16Array(count);
+    col = new Uint32Array(count);
     size = new Float32Array(count);
     sxBuf = new Float32Array(count);
     syBuf = new Float32Array(count);
@@ -136,7 +137,7 @@
     const words = text.split(/\s+/).filter(Boolean);
     const narrow = s.w / s.h < 1.45;
     const lines = narrow && words.length > 1 && !picture ? words : [words.join(' ')];
-    const px = 180;
+    const px = picture && text.length <= 8 ? 320 : 180;
     const font = picture
       ? `${px}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`
       : `700 ${px}px Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif`;
@@ -168,16 +169,34 @@
     picture: true,
   });
 
+  const opaqueCount = (src) => {
+    let n = 0;
+    for (let p = 3; p < src.data.length; p += 4) if (src.data[p] > 110) n++;
+    return n;
+  };
+
+  /* World units per pixel of the drawing, so that it fits the stage. */
+  const fitUnit = (src) => Math.min(
+    (halfWidth() * 2 * 0.84) / src.tw,
+    (halfHeight() * 2 * (src.picture ? (s.w < 520 ? 0.56 : 0.72) : 0.5)) / src.th
+  );
+
+  /* A picture gets about one dot per 1.5 x 1.5 device pixels of its size on
+     screen, but never more dots than it has pixels. */
+  const particleCount = (src) => {
+    const small = s.w < 520;
+    if (!src.picture) return small ? 1700 : 3400;
+    src.opaque = opaqueCount(src);
+    const px = fitUnit(src) * s.scale * s.dpr;
+    const most = Math.min(src.opaque, small ? 26000 : 72000);
+    return Math.round(Math.min(most, Math.max(4000, (src.opaque * px * px) / 2.25)));
+  };
+
   /* Opaque cells of the drawing. Text keeps its loose 3px grid; a picture gets
      a grid with about one cell per particle, so that it is covered evenly. */
   const collect = (src, count) => {
     const { data, tw, th } = src;
-    let stride = 3;
-    if (src.picture) {
-      let opaque = 0;
-      for (let p = 3; p < data.length; p += 16) if (data[p] > 110) opaque += 4;
-      stride = Math.max(1, Math.sqrt(opaque / count));
-    }
+    const stride = src.picture ? Math.max(1, Math.sqrt(src.opaque / Math.max(1, count))) : 3;
     const cells = [];
     for (let gy = stride / 2; gy < th; gy += stride) {
       for (let gx = stride / 2; gx < tw; gx += stride) {
@@ -190,7 +209,7 @@
   const assign = (src, cells, stride) => {
     const { data, tw, th, picture } = src;
     const n = cells.length / 2;
-    const unit = Math.min((halfWidth() * 2 * 0.84) / tw, (halfHeight() * 2 * (picture ? (s.w < 520 ? 0.56 : 0.66) : 0.5)) / th);
+    const unit = fitUnit(src);
     let order = null;
     if (picture) {
       order = new Uint32Array(n);
@@ -200,8 +219,9 @@
         const t = order[i]; order[i] = order[j]; order[j] = t;
       }
     }
-    const jitter = stride * (picture ? 0.7 : 1);
-    const own = [];
+    const jitter = stride * (picture ? 0.25 : 1);
+    const depth = picture ? 0.008 : 0.05;
+    let owned = 0;
     for (let i = 0; i < s.count; i++) {
       const c = (picture ? order[i % n] : Math.floor(Math.random() * n)) * 2;
       const x = cells[c];
@@ -210,24 +230,22 @@
       const r = data[q], g = data[q + 1], b = data[q + 2];
       x1[i * 3] = (x + (Math.random() - 0.5) * jitter - tw / 2) * unit;
       x1[i * 3 + 1] = (y + (Math.random() - 0.5) * jitter - th / 2) * unit - 0.04;
-      x1[i * 3 + 2] = (Math.random() - 0.5) * 0.05;
+      x1[i * 3 + 2] = (Math.random() - 0.5) * depth;
       // Black text takes the theme's ink; anything coloured keeps its colour.
       if (picture || Math.max(r, g, b) > 48) {
         kind[i] = 2;
-        colKey[i] = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
-        own.push(i);
-        if (picture) x1[i * 3 + 2] += (0.5 - (0.299 * r + 0.587 * g + 0.114 * b) / 255) * 0.1;
+        col[i] = (b << 16) | (g << 8) | r;
+        owned++;
+        // a shallow relief: dark parts sit a little in front of light ones
+        if (picture) x1[i * 3 + 2] += (0.5 - (0.299 * r + 0.587 * g + 0.114 * b) / 255) * 0.05;
       } else {
         kind[i] = base[i];
       }
     }
-    own.sort((p, q) => colKey[p] - colKey[q]);
-    colOrder = Uint32Array.from(own);
-    // Picture dots are sized to nearly touch their neighbours.
-    s.dotScale = picture ? clamp(0.56 * stride * unit * s.scale, 0.8, 2.4) : 1;
+    s.owned = owned;
+    // Picture dots are wider than their spacing, so that no background shows through.
+    s.dotSide = picture ? Math.max(1.5, stride * unit * s.scale * s.dpr * 1.7) : 0;
   };
-
-  const particleCount = (picture) => (picture ? (s.w < 520 ? 7000 : 16000) : (s.w < 520 ? 1700 : 3400));
 
   /* Control point c = midpoint + a sideways swirl; store the two velocity terms. */
   const buildPaths = () => {
@@ -261,13 +279,13 @@
   /* Rebuild the target from the current image or text. */
   const setTarget = () => {
     let src = s.image ? rasterImage(s.image) : rasterText(s.text);
-    let count = particleCount(src.picture);
+    let count = particleCount(src);
     let got = collect(src, count);
     if (!got) {
       s.image = null;
       s.text = DEFAULT_TEXT;
       src = rasterText(DEFAULT_TEXT);
-      count = particleCount(src.picture);
+      count = particleCount(src);
       got = collect(src, count);
       if (!got) return;
     }
@@ -285,13 +303,13 @@
     restart();
   };
 
-  /* Load a picture, shrink it onto a small canvas and hand that to `done`
+  /* Load a picture, shrink it onto a canvas of at most 512 px and hand that to `done`
      (null if it could not be read). */
   const loadPicture = (url, done) => {
     const img = new Image();
     img.onload = () => {
       if (!img.naturalWidth || !img.naturalHeight) { done(null); return; }
-      const k = Math.min(1, 320 / Math.max(img.naturalWidth, img.naturalHeight));
+      const k = Math.min(1, 512 / Math.max(img.naturalWidth, img.naturalHeight));
       const c = document.createElement('canvas');
       c.width = Math.max(1, Math.round(img.naturalWidth * k));
       c.height = Math.max(1, Math.round(img.naturalHeight * k));
@@ -408,38 +426,55 @@
       }
       sxBuf[i] = sx;
       syBuf[i] = syy;
-      srBuf[i] = size[i] * persp * s.dpr * s.dotScale;
+      // half the side of a picture dot, or the radius of a text dot
+      srBuf[i] = kind[i] === 2 && s.dotSide ? 0.5 * s.dotSide * persp : size[i] * persp * s.dpr;
     }
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // Particles with a colour of their own are written straight into a frame
+    // buffer as small squares: any number of colours, and fast enough for a
+    // dense picture. The buffer replaces the canvas, so it goes first.
+    if (s.owned) {
+      const W = canvas.width, H = canvas.height;
+      if (!pixImg || pixImg.width !== W || pixImg.height !== H) {
+        pixImg = ctx.createImageData(W, H);
+        pix = new Uint32Array(pixImg.data.buffer);
+      } else {
+        pix.fill(0);
+      }
+      const alpha = Math.round(255 * (0.45 + 0.55 * s.t)) << 24;
+      for (let i = 0; i < s.count; i++) {
+        if (kind[i] !== 2) continue;
+        const half = s.dotSide ? srBuf[i] : srBuf[i] * 0.9;
+        let xa = Math.round(sxBuf[i] - half), xb = Math.round(sxBuf[i] + half);
+        let ya = Math.round(syBuf[i] - half), yb = Math.round(syBuf[i] + half);
+        if (xb <= xa) xb = xa + 1;
+        if (yb <= ya) yb = ya + 1;
+        if (xa < 0) xa = 0;
+        if (ya < 0) ya = 0;
+        if (xb > W) xb = W;
+        if (yb > H) yb = H;
+        const c = col[i] | alpha;
+        for (let y = ya; y < yb; y++) {
+          const row = y * W;
+          for (let x = xa; x < xb; x++) pix[row + x] = c;
+        }
+      }
+      ctx.putImageData(pixImg, 0, 0);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
     for (let pass = 0; pass < 2; pass++) {
       ctx.fillStyle = pass ? s.accent : s.ink;
       ctx.globalAlpha = (pass ? 0.55 : 0.3) + (pass ? 0.4 : 0.5) * s.t;
       ctx.beginPath();
+      let any = false;
       for (let i = 0; i < s.count; i++) {
         if (kind[i] !== pass) continue;
+        any = true;
         ctx.moveTo(sxBuf[i] + srBuf[i], syBuf[i]);
         ctx.arc(sxBuf[i], syBuf[i], srBuf[i], 0, TAU);
       }
-      ctx.fill();
-    }
-    // Particles with a colour of their own, one path per colour.
-    if (colOrder.length) {
-      ctx.globalAlpha = 0.45 + 0.55 * s.t;
-      let last = -1;
-      for (let n = 0; n < colOrder.length; n++) {
-        const i = colOrder[n];
-        const key = colKey[i];
-        if (key !== last) {
-          if (last >= 0) ctx.fill();
-          ctx.beginPath();
-          ctx.fillStyle = colStyle[key] || (colStyle[key] = `rgb(${((key >> 8) & 15) * 17},${((key >> 4) & 15) * 17},${(key & 15) * 17})`);
-          last = key;
-        }
-        const r = srBuf[i] * 0.9;
-        ctx.rect(sxBuf[i] - r, syBuf[i] - r, r * 2, r * 2);
-      }
-      if (last >= 0) ctx.fill();
+      if (any) ctx.fill();
     }
     ctx.globalAlpha = 1;
 
