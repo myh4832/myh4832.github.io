@@ -51,6 +51,8 @@
     count: 0,
     text: DEFAULT_TEXT,
     image: null,               // a small canvas holding the picture to sample, if any
+    defaultImage: null,        // the picture the scene opens with, if the page names one
+    hold: false,               // stay at t = 0 while that picture is loading
     dotScale: 1,
     steps: 64,
     animStart: 0, animT: 0, t: 0,
@@ -283,25 +285,34 @@
     restart();
   };
 
-  const useImage = (file) => {
-    if (!file || !/^image\//.test(file.type)) return;
-    const url = URL.createObjectURL(file);
+  /* Load a picture, shrink it onto a small canvas and hand that to `done`
+     (null if it could not be read). */
+  const loadPicture = (url, done) => {
     const img = new Image();
     img.onload = () => {
-      URL.revokeObjectURL(url);
-      if (!img.naturalWidth || !img.naturalHeight) return;
+      if (!img.naturalWidth || !img.naturalHeight) { done(null); return; }
       const k = Math.min(1, 320 / Math.max(img.naturalWidth, img.naturalHeight));
       const c = document.createElement('canvas');
       c.width = Math.max(1, Math.round(img.naturalWidth * k));
       c.height = Math.max(1, Math.round(img.naturalHeight * k));
       c.getContext('2d', { willReadFrequently: true }).drawImage(img, 0, 0, c.width, c.height);
+      done(c);
+    };
+    img.onerror = () => done(null);
+    img.src = url;
+  };
+
+  const useImage = (file) => {
+    if (!file || !/^image\//.test(file.type)) return;
+    const url = URL.createObjectURL(file);
+    loadPicture(url, (c) => {
+      URL.revokeObjectURL(url);
+      if (!c) return;
       s.image = c;
       if (input) input.value = '';
       setTarget();
       resample();
-    };
-    img.onerror = () => URL.revokeObjectURL(url);
-    img.src = url;
+    });
   };
 
   const resize = () => {
@@ -340,7 +351,8 @@
     const reduced = reduceQuery.matches;
 
     // Time: the run from noise to sample, pulled back by how far the scene is scrolled away.
-    if (!reduced && s.animT < 1) s.animT = clamp((now - s.animStart) / DURATION);
+    if (s.hold) s.animT = 0;
+    else if (!reduced && s.animT < 1) s.animT = clamp((now - s.animStart) / DURATION);
     const rect = stage.getBoundingClientRect();
     const restTop = Math.min(rect.top + window.scrollY, window.innerHeight * 0.12);
     const gone = clamp((restTop - rect.top) / (rect.height * 0.8));
@@ -485,8 +497,9 @@
   if (form && input) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      s.image = null;
+      // an empty box goes back to what the scene opened with
       s.text = input.value.trim() || DEFAULT_TEXT;
+      s.image = input.value.trim() ? null : s.defaultImage;
       setTarget();
       resample();
     });
@@ -545,7 +558,21 @@
 
   readColors();
   resize();
-  restart();
+  // Open with the page's picture when it names one, otherwise with the text.
+  if (root.dataset.image) {
+    s.hold = true;
+    loadPicture(root.dataset.image, (c) => {
+      s.hold = false;
+      if (c) {
+        s.defaultImage = c;
+        s.image = c;
+        setTarget();
+      }
+      restart();
+    });
+  } else {
+    restart();
+  }
 
   // The word is drawn with the page font; redo it once the font has loaded.
   if (document.fonts && document.fonts.load) {

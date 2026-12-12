@@ -48,9 +48,9 @@ layout: default
   <main class="main" id="main">
 
     <!-- Interactive scene -->
-    <section class="scene" data-scene data-text="{{ me.name }}" aria-label="Interactive demo: particles flow from noise into text, an emoji, or an image">
+    <section class="scene" data-scene data-text="{{ me.name }}" data-image="{{ '/assets/images/scene.webp' | relative_url }}" aria-label="Interactive demo: particles flow from noise into a portrait, text, an emoji, or an image">
       <div class="scene__stage">
-        <canvas class="scene__canvas" data-scene-canvas role="img" aria-label="Particles that start as random noise and flow into the shape of a word or picture"></canvas>
+        <canvas class="scene__canvas" data-scene-canvas role="img" aria-label="Particles that start as random noise and flow into a portrait of {{ me.name }}, or into a word or picture of your choice"></canvas>
         <p class="scene__hint">Drag to rotate · click to resample</p>
         <p class="scene__t" aria-hidden="true">t = <span data-scene-t>0.00</span></p>
 
