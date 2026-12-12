@@ -123,6 +123,19 @@
   window.addEventListener('load', kick);
   kick();
 
+  /* ---------- Publications: selected / all ---------- */
+  const pubList = $('[data-pubs]');
+  const pubToggle = $('[data-pubs-toggle]');
+  if (pubList && pubToggle) {
+    pubToggle.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-view]');
+      if (!btn) return;
+      pubList.classList.toggle('is-all', btn.dataset.view === 'all');
+      $$('button[data-view]', pubToggle).forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      kick();
+    });
+  }
+
   /* ---------- News: show all ---------- */
   const newsList = $('[data-news]');
   const newsBtn = $('[data-news-toggle]');

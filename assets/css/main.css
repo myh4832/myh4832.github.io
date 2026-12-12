@@ -430,7 +430,42 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 }
 .news__text { color: var(--fg-soft); }
 
-/* ---------- Publications ---------- */
+/* ---------- Publications ----------
+   The list opens on the selected papers; "All" adds the others. Without
+   JavaScript there is no switch and every paper is listed. */
+.pubs__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: -0.5rem 0 1rem;
+}
+.pubs__bar .block__note { margin: 0; }
+.seg { display: none; gap: 0.35rem; }
+.js .seg { display: inline-flex; }
+.seg button {
+  height: 1.875rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--fg-soft);
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+.seg button:hover { border-color: var(--accent); color: var(--accent); }
+.seg button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+[data-theme="dark"] .seg button[aria-pressed="true"] { color: #0f1115; }
+.js .pubs:not(.is-all) .pub:not(.is-selected) { display: none; }
+.js .pubs:not(.is-all) .pub.is-lead { border-top: 0; padding-top: 0.25rem; }
+.pub.pub--plain { grid-template-columns: minmax(0, 1fr); }
+
 .pub {
   display: grid;
   grid-template-columns: 10.5rem minmax(0, 1fr);

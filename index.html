@@ -109,13 +109,22 @@ layout: default
     <!-- Publications -->
     <section class="block" id="publications" data-section>
       <h2 class="block__title" data-reveal>Publications</h2>
-      <p class="block__note" data-reveal>* denotes equal contribution unless noted otherwise.</p>
-      <ol class="pubs">
+      <div class="pubs__bar" data-reveal>
+        <p class="block__note">* denotes equal contribution unless noted otherwise.</p>
+        <div class="seg" role="group" aria-label="Which publications to show" data-pubs-toggle>
+          <button type="button" data-view="selected" aria-pressed="true">Selected</button>
+          <button type="button" data-view="all" aria-pressed="false">All ({{ pubs | size }})</button>
+        </div>
+      </div>
+      {%- assign lead = true %}
+      <ol class="pubs" data-pubs>
         {%- for p in pubs %}
-        <li class="pub" data-reveal>
+        <li class="pub{% if p.selected %} is-selected{% if lead %} is-lead{% assign lead = false %}{% endif %}{% endif %}{% unless p.image %} pub--plain{% endunless %}" data-reveal>
+          {%- if p.image %}
           <div class="pub__thumb">
             <img src="/assets/images/pubs/{{ p.image }}" alt="Figure from {{ p.short }}" loading="lazy" decoding="async">
           </div>
+          {%- endif %}
           <div class="pub__body">
             <h3 class="pub__title">{{ p.title }}</h3>
             <p class="pub__authors">

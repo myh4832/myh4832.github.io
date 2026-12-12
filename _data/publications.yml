@@ -1,11 +1,42 @@
 # Publications, newest first. To add a paper, copy one block to the top.
-#   image:        file name in assets/images/pubs/ (WebP, about 1200px wide)
+#   selected:     true puts the paper in the "Selected" view, which is what the page opens with;
+#                 papers without it appear only under "All"
+#   image:        file name in assets/images/pubs/ (WebP, about 1200px wide); optional
 #   first_author: true when I am first or co-first author (used for the count in About)
 #   award:        optional, e.g. "Spotlight"
 #   authors:      me: true marks my own name; mark is the superscript after a name
 
+- id: uwflow
+  short: "Unbalanced W-Flow"
+  title: "Unbalanced W-Flow: Unbalanced Wasserstein Drifting under Finite-Batch Marginal Fluctuations"
+  venue: "arXiv 2026"
+  authors:
+    - { name: "Jongwook Jeon" }
+    - { name: "Mingue Park", url: "https://uygnim99.github.io/" }
+    - { name: "Jiwon Choi" }
+    - { name: "Jaihoon Kim", url: "https://jh27kim.github.io/" }
+    - { name: "Yunhong Min", me: true }
+    - { name: "Minhyuk Sung", url: "https://mhsung.github.io/" }
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2610.18552" }
+
+- id: isplineflow
+  short: "I-SplineFlow"
+  title: "I-SplineFlow: Learning Monotone Spline Stochastic Interpolant Schedulers for Few-Step Generation"
+  venue: "arXiv 2026"
+  authors:
+    - { name: "Md Sakib Hossain Shovon" }
+    - { name: "Md Rifat Ur Rahman" }
+    - { name: "Md Abtahi Majeed Chowdhury" }
+    - { name: "Yunhong Min", me: true }
+    - { name: "Jaesik Choi" }
+    - { name: "Minhyuk Sung", url: "https://mhsung.github.io/" }
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2609.27963" }
+
 - id: muni
   short: "MUNI"
+  selected: true
   title: "MUNI: Multimodal Unified Latent Diffusion for Coherent Any-to-Any Generation"
   venue: "NeurIPS 2026"
   first_author: true
@@ -22,6 +53,7 @@
 
 - id: dfp
   short: "Drifting Field Policy"
+  selected: true
   title: "Drifting Field Policy: A One-Step Generative Policy via Wasserstein Gradient Flow"
   venue: "NeurIPS 2026"
   image: "dfp.webp"
@@ -38,6 +70,7 @@
 
 - id: noisetilt
   short: "NoiseTilt"
+  selected: true
   title: "NoiseTilt: Noise-Tilted Reverse Kernels for Diffusion Reward Alignment"
   venue: "ECCV 2026"
   image: "noisetilt.webp"
@@ -54,6 +87,7 @@
 
 - id: matlat
   short: "MatLat"
+  selected: true
   title: "MatLat: Material Latent Space for PBR Texture Generation"
   venue: "CVPR 2026"
   award: "Highlight"
@@ -70,6 +104,7 @@
 
 - id: bezierflow
   short: "BézierFlow"
+  selected: true
   title: "BézierFlow: Learning Bézier Stochastic Interpolant Schedulers for Few-Step Generation"
   venue: "ICLR 2026"
   first_author: true
@@ -87,6 +122,7 @@
 
 - id: psisampler
   short: "Ψ-Sampler"
+  selected: true
   title: "Ψ-Sampler: Initial Particle Sampling for SMC-Based Inference-Time Reward Alignment in Score Models"
   venue: "NeurIPS 2025"
   award: "Spotlight"
@@ -105,6 +141,7 @@
 
 - id: origen
   short: "ORIGEN"
+  selected: true
   title: "ORIGEN: Zero-Shot 3D Orientation Grounding in Text-to-Image Generation"
   venue: "NeurIPS 2025"
   first_author: true
@@ -123,6 +160,7 @@
 
 - id: daftgan
   short: "DAFT-GAN"
+  selected: true
   title: "DAFT-GAN: Dual Affine Transformation Generative Adversarial Network for Text-Guided Image Inpainting"
   venue: "ACM MM 2024"
   first_author: true
