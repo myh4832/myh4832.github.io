@@ -10,6 +10,7 @@
   short: "Unbalanced W-Flow"
   title: "Unbalanced W-Flow: Unbalanced Wasserstein Drifting under Finite-Batch Marginal Fluctuations"
   venue: "arXiv 2026"
+  image: "uwflow.webp"
   authors:
     - { name: "Jongwook Jeon" }
     - { name: "Mingue Park", url: "https://uygnim99.github.io/" }
@@ -24,12 +25,13 @@
   short: "I-SplineFlow"
   title: "I-SplineFlow: Learning Monotone Spline Stochastic Interpolant Schedulers for Few-Step Generation"
   venue: "arXiv 2026"
+  image: "isplineflow.webp"
   authors:
     - { name: "Md Sakib Hossain Shovon" }
     - { name: "Md Rifat Ur Rahman" }
     - { name: "Md Abtahi Majeed Chowdhury" }
     - { name: "Yunhong Min", me: true }
-    - { name: "Jaesik Choi" }
+    - { name: "Jaesik Choi", url: "https://sail.kaist.ac.kr/members/jaesik/" }
     - { name: "Minhyuk Sung", url: "https://mhsung.github.io/" }
   links:
     - { label: "Paper", url: "https://arxiv.org/abs/2609.27963" }
