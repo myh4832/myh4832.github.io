@@ -24,13 +24,10 @@ bio:
     with Prof. <a href="https://mhsung.github.io/" target="_blank" rel="noopener">Minhyuk Sung</a>.
     In February 2027, I will join <a href="https://research.samsung.com/" target="_blank" rel="noopener">Samsung Research</a> at Samsung Electronics.
   - >-
-    I work on diffusion and flow-based generative models, along three threads:
-    unifying multiple modalities in a single framework (<a href="https://arxiv.org/abs/2606.16408" target="_blank" rel="noopener">MUNI</a>),
-    generating high-quality samples in only a few steps (<a href="https://arxiv.org/abs/2512.13255" target="_blank" rel="noopener">BézierFlow</a>),
-    and steering pretrained models toward a reward at inference time
-    (<a href="https://arxiv.org/abs/2506.01320" target="_blank" rel="noopener">Ψ-Sampler</a>, <a href="https://arxiv.org/abs/2503.22194" target="_blank" rel="noopener">ORIGEN</a>).
-    More recently, I have been bringing these ideas to policy learning
-    (<a href="https://arxiv.org/abs/2605.07727" target="_blank" rel="noopener">Drifting Field Policy</a>).
+    I work on diffusion and flow-based generative models, with a focus on multimodal generation,
+    few-step sampling, and inference-time reward alignment.
+    More recently, I have become interested in unified generative modeling and robotics,
+    including vision-language-action (VLA) models, world action models (WAMs), and agentic systems.
   - >-
     Before KAIST, I received my B.S. in Electronics Engineering from Kyungpook National University.
     For details, see my <a href="/assets/CV.pdf" target="_blank" rel="noopener">CV</a>.
