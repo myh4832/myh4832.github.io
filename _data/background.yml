@@ -1,9 +1,16 @@
 # Education, work experience, teaching, honors and service. Newest first in each list.
 
 experience:
+  - org: "Samsung Research"
+    org_url: "https://research.samsung.com/"
+    place: "Samsung Electronics"
+    role: "Incoming"
+    period: "From Feb 2027"
+    logo: "/assets/images/logos/samsung.png"
   - org: "KAIST Visual AI Group"
     org_url: "https://visualai.kaist.ac.kr/"
     place: "KAIST"
+    logo: "/assets/images/logos/kaist.svg"
     role: "M.S. Researcher"
     period: "Mar 2025 – Present"
     advisor: "Minhyuk Sung"
@@ -12,6 +19,7 @@ experience:
   - org: "KAIST Visual AI Group"
     org_url: "https://visualai.kaist.ac.kr/"
     place: "KAIST"
+    logo: "/assets/images/logos/kaist.svg"
     role: "Research Intern"
     period: "Jan 2025 – Feb 2025"
     advisor: "Minhyuk Sung"
@@ -19,6 +27,7 @@ experience:
   - org: "LAIT"
     org_url: "https://sites.google.com/view/jaejunyoo/lait?authuser=0"
     place: "UNIST"
+    logo: "/assets/images/logos/unist.png"
     role: "Research Intern"
     period: "Jul 2024 – Aug 2024"
     advisor: "Jaejun Yoo"
@@ -26,6 +35,7 @@ experience:
   - org: "Brain AI Lab"
     org_url: "https://github.com/knu-brainai"
     place: "Kyungpook National University"
+    logo: "/assets/images/logos/knu.png"
     role: "Undergraduate Researcher"
     period: "Sep 2023 – Dec 2024"
     advisor: "Sangtae Ahn"
@@ -33,11 +43,13 @@ experience:
 
 education:
   - school: "Korea Advanced Institute of Science and Technology (KAIST)"
+    logo: "/assets/images/logos/kaist.svg"
     degree: "M.S. in School of Computing"
     period: "Feb 2025 – Present"
     detail: 'Advisor: <a href="https://mhsung.github.io/" target="_blank" rel="noopener">Minhyuk Sung</a>'
     current: true
   - school: "Kyungpook National University (KNU)"
+    logo: "/assets/images/logos/knu.png"
     degree: "B.S. in Electronics Engineering"
     period: "Mar 2019 – Feb 2025"
     detail: "GPA: 4.19 / 4.3"

@@ -1,6 +1,6 @@
 # Site settings. Page content lives in _data/*.yml; the page itself is index.html.
 title: "Yunhong Min"
-description: "Yunhong Min is an M.S. student at KAIST Visual AI Group working on diffusion and flow-based generative models."
+description: "Yunhong Min is an M.S. student at KAIST Visual AI Group and incoming member of Samsung Research, working on diffusion and flow-based generative models."
 url: "https://myh4832.github.io"
 baseurl: ""
 lang: en

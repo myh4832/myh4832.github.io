@@ -1,5 +1,7 @@
 # News, newest first. Add new items at the top. HTML is allowed in text.
 
+- date: "Dec 2026"
+  text: 'I will join <a href="https://research.samsung.com/" target="_blank" rel="noopener">Samsung Research</a> in February 2027.'
 - date: "Sep 2026"
   text: '2 papers are accepted to NeurIPS 2026.'
 - date: "Jun 2026"

@@ -16,6 +16,12 @@ layout: default
           <h1 class="side__name">{{ me.name }}</h1>
           <p class="side__role">{{ me.role }}</p>
           <p class="side__aff"><a href="{{ me.affiliation_url }}" target="_blank" rel="noopener">{{ me.affiliation }}</a></p>
+          {%- if me.next.org %}
+          <p class="side__next">
+            <a href="{{ me.next.url }}" target="_blank" rel="noopener">{% if me.next.logo %}<img src="{{ me.next.logo }}" alt="" width="132" height="20">{% endif %}<span>{{ me.next.org }}</span></a>
+            <span class="side__next-when">{{ me.next.text }}</span>
+          </p>
+          {%- endif %}
           <p class="side__loc">{{ me.location }}</p>
         </div>
       </div>
@@ -157,9 +163,12 @@ layout: default
         {%- for e in bg.experience %}
         <article class="tl" data-tl data-reveal>
           <span class="tl__dot" aria-hidden="true"></span>
+          {%- if e.logo %}
+          <span class="tl__logo"><img src="{{ e.logo }}" alt="" loading="lazy" decoding="async"></span>
+          {%- endif %}
           <div class="tl__body">
             <h3 class="tl__title"><a href="{{ e.org_url }}" target="_blank" rel="noopener">{{ e.org }}</a>, {{ e.place }}</h3>
-            <p class="tl__sub">{{ e.role }} · Advisor: <a href="{{ e.advisor_url }}" target="_blank" rel="noopener">{{ e.advisor }}</a></p>
+            <p class="tl__sub">{{ e.role }}{% if e.advisor %} · Advisor: <a href="{{ e.advisor_url }}" target="_blank" rel="noopener">{{ e.advisor }}</a>{% endif %}</p>
           </div>
           <p class="tl__period">{{ e.period }}</p>
         </article>
@@ -175,6 +184,9 @@ layout: default
         {%- for e in bg.education %}
         <article class="tl" data-tl data-reveal>
           <span class="tl__dot" aria-hidden="true"></span>
+          {%- if e.logo %}
+          <span class="tl__logo"><img src="{{ e.logo }}" alt="" loading="lazy" decoding="async"></span>
+          {%- endif %}
           <div class="tl__body">
             <h3 class="tl__title">{{ e.school }}</h3>
             <p class="tl__sub">{{ e.degree }} · {{ e.detail }}</p>

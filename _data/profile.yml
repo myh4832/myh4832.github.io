@@ -5,6 +5,12 @@ last_name: "Min"
 role: "M.S. Student"
 affiliation: "KAIST School of Computing"
 affiliation_url: "https://cs.kaist.ac.kr/"
+# One line under the affiliation. Delete it (or leave it empty) to hide it.
+next:
+  text: "Incoming, Feb 2027"
+  org: "Samsung Research"
+  url: "https://research.samsung.com/"
+  logo: "/assets/images/logos/samsung.png"
 location: "Daejeon, Korea"
 email: "dbsghd363@kaist.ac.kr"
 cv: "/assets/CV.pdf"
@@ -16,10 +22,15 @@ bio:
     I am an M.S. student at the <a href="https://cs.kaist.ac.kr/" target="_blank" rel="noopener">KAIST School of Computing</a>,
     working in the <a href="https://visualai.kaist.ac.kr/" target="_blank" rel="noopener">KAIST Visual AI Group</a>
     with Prof. <a href="https://mhsung.github.io/" target="_blank" rel="noopener">Minhyuk Sung</a>.
+    In February 2027, I will join <a href="https://research.samsung.com/" target="_blank" rel="noopener">Samsung Research</a> at Samsung Electronics.
   - >-
-    My work so far falls into three threads: unifying multiple modalities in a single generative framework,
-    generating high-quality samples in only a few steps, and steering pretrained models toward a reward at inference time.
-    More recently, I have been bringing these ideas to policy learning.
+    I work on diffusion and flow-based generative models, along three threads:
+    unifying multiple modalities in a single framework (<a href="https://arxiv.org/abs/2606.16408" target="_blank" rel="noopener">MUNI</a>),
+    generating high-quality samples in only a few steps (<a href="https://arxiv.org/abs/2512.13255" target="_blank" rel="noopener">BézierFlow</a>),
+    and steering pretrained models toward a reward at inference time
+    (<a href="https://arxiv.org/abs/2506.01320" target="_blank" rel="noopener">Ψ-Sampler</a>, <a href="https://arxiv.org/abs/2503.22194" target="_blank" rel="noopener">ORIGEN</a>).
+    More recently, I have been bringing these ideas to policy learning
+    (<a href="https://arxiv.org/abs/2605.07727" target="_blank" rel="noopener">Drifting Field Policy</a>).
   - >-
     Before KAIST, I received my B.S. in Electronics Engineering from Kyungpook National University.
     For details, see my <a href="/assets/CV.pdf" target="_blank" rel="noopener">CV</a>.
