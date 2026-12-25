@@ -4,6 +4,7 @@
 #   image:        file name in assets/images/pubs/ (WebP, about 1200px wide); optional
 #   first_author: true when I am first or co-first author (used for the count in About)
 #   award:        optional, e.g. "Spotlight"
+#   also:         optional, workshop presentations; award is optional there too
 #   authors:      me: true marks my own name; mark is the superscript after a name
 
 - id: uwflow
@@ -75,6 +76,8 @@
   selected: true
   title: "NoiseTilt: Noise-Tilted Reverse Kernels for Diffusion Reward Alignment"
   venue: "ECCV 2026"
+  also:
+    - { venue: "ECCV 2026 LoViF Workshop", award: "Oral, Outstanding Paper Award" }
   image: "noisetilt.webp"
   authors:
     - { name: "Jisung Hwang", url: "https://jisung0111.github.io/" }
@@ -93,6 +96,9 @@
   title: "MatLat: Material Latent Space for PBR Texture Generation"
   venue: "CVPR 2026"
   award: "Highlight"
+  also:
+    - { venue: "CVPR 2026 APPX Workshop", award: "Oral, Highlight Talk" }
+    - { venue: "CVPR 2026 CVEU, 3DMV, and GCV Workshops" }
   image: "matlat.webp"
   authors:
     - { name: "Kyeongmin Yeo", url: "https://32v.github.io/" }
@@ -109,6 +115,8 @@
   selected: true
   title: "BézierFlow: Learning Bézier Stochastic Interpolant Schedulers for Few-Step Generation"
   venue: "ICLR 2026"
+  also:
+    - { venue: "ICLR 2026 DeLTa Workshop" }
   first_author: true
   image: "bezierflow.webp"
   authors:

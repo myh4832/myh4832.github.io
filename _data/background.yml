@@ -65,6 +65,10 @@ teaching:
     term: "Fall 2025"
 
 honors:
+  - title: "Outstanding Paper Award, ECCV 2026 LoViF Workshop"
+    url: "https://arxiv.org/abs/2606.18066"
+    by: "NoiseTilt: Noise-Tilted Reverse Kernels for Diffusion Reward Alignment"
+    year: "2026"
   - title: "Top Reviewer Award, NeurIPS 2026"
     by: "Neural Information Processing Systems (NeurIPS)"
     year: "2026"

@@ -144,6 +144,9 @@ layout: default
               {%- if p.note %} <span class="pub__note">({{ p.note }})</span>{% endif %}
             </p>
             <p class="pub__venue">{{ p.venue }}{% if p.award %} <span class="badge">{{ p.award }}</span>{% endif %}</p>
+            {%- for w in p.also %}
+            <p class="pub__venue pub__venue--also">{{ w.venue }}{% if w.award %} <span class="badge">{{ w.award }}</span>{% endif %}</p>
+            {%- endfor %}
             <p class="pub__links">
               {%- for l in p.links %}
               <a class="tag" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>
