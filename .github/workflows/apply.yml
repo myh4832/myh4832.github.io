@@ -1,0 +1,22 @@
+name: apply
+on: push
+permissions:
+  contents: write
+  pages: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f homepage-update.zip ] || exit 0
+          unzip -o homepage-update.zip
+          rm homepage-update.zip
+          git config user.name "Yunhong Min"
+          git config user.email "dbsghd4832@gmail.com"
+          git add -A
+          git commit -m "Add Samsung Research and logos"
+          git push
+          gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds || true
